@@ -14,7 +14,7 @@
 <img src="assets/about-intro.svg" width="100%" alt="About Kethineni Venkata Avinash: AI/ML Engineer. B.Tech AI and ML at VIT Bhopal University (CGPA 9.10). VITERA Design Core, SBI Life Advisor, NPTEL Elite Silver. Focused on AI x Hardware Security and Multimodal AI.">
 
 <img src="assets/title-recognition.svg" width="100%" alt="02 Recognition — Proof, on the record.">
-<img src="assets/achievement-motif-v2.svg" width="100%" alt="Quantumard National Hackathon 2026 Top 15 Finalist with JeevRaksha; Design for Good First Place; HackerRank 5 stars in Python, 2 stars in Problem Solving, 1 star in C; 3 verified HackerRank certificates; 4 Kaggle badges and 1 writeup; 15 GitHub repositories; 8 live demos.">
+<img src="assets/achievement-motif-v2.svg" width="100%" alt="Quantumard National Hackathon 2026 Top 15 Finalist with JeevRaksha; Design for Good First Place; HackerRank 5 stars in Python, 2 stars in Problem Solving, 1 star in C; 3 verified HackerRank certificates; 4 Kaggle badges and 1 writeup; 16 GitHub repositories; 8 live demos.">
 
 <img src="assets/title-work.svg" width="100%" alt="03 Selected work — Systems, not demos.">
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="ach-title ach-desc">
   <title id="ach-title">Recognition</title>
-  <desc id="ach-desc">Quantumard National Hackathon 2026 Top 15 Finalist with JeevRaksha multimodal AI veterinary intelligence. Design for Good First Place at VIT Bhopal. HackerRank 5 stars in Python, 2 stars in Problem Solving, 1 star in C. 3 verified HackerRank skill certificates. 4 Kaggle badges and 1 writeup. 15 public GitHub repositories. 8 live deployments across Vercel, Netlify and Render.</desc>
+  <desc id="ach-desc">Quantumard National Hackathon 2026 Top 15 Finalist with JeevRaksha multimodal AI veterinary intelligence. Design for Good First Place at VIT Bhopal. HackerRank 5 stars in Python, 2 stars in Problem Solving, 1 star in C. 3 verified HackerRank skill certificates. 4 Kaggle badges and 1 writeup. 16 public GitHub repositories. 8 live deployments across Vercel, Netlify and Render.</desc>
 
   <defs>
     <linearGradient id="ach-bg" x1="0" y1="0" x2="0" y2="1">
@@ -121,7 +121,7 @@
     <g transform="translate(726 300)">
       <circle cx="0" cy="0" r="3.5" fill="#f2d17c"/>
       <text class="ach-mono" y="34" font-size="11" letter-spacing="2" fill="#c9a24a">GITHUB REPOS</text>
-      <text class="ach-serif" y="78" font-size="40" font-weight="300" fill="#fff7e6">15</text>
+      <text class="ach-serif" y="78" font-size="40" font-weight="300" fill="#fff7e6">16</text>
       <text y="102">public projects &amp; labs</text>
     </g>
     <g transform="translate(956 300)">

@@ -1,10 +1,10 @@
 {
   "source": "github.com/KethineniVenkataAvinash",
-  "method": "public GitHub repositories page",
+  "method": "GitHub REST API",
   "login": "KethineniVenkataAvinash",
-  "fetchedAt": "2026-12-31T10:42:12.075Z",
-  "publicRepos": 15,
-  "nonForkRepos": 15,
+  "fetchedAt": "2026-12-31T11:10:27.084Z",
+  "publicRepos": 16,
+  "nonForkRepos": 16,
   "liveDemos": 8,
   "apiLiveDemos": 8,
   "totalStars": 0,
@@ -26,6 +26,10 @@
     },
     {
       "name": "C",
+      "count": 1
+    },
+    {
+      "name": "CSS",
       "count": 1
     },
     {
@@ -80,6 +84,17 @@
     }
   ],
   "repos": [
+    {
+      "name": "KethineniVenkataAvinash",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/KethineniVenkataAvinash",
+      "homepage": "",
+      "language": "CSS",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-12-31T11:10:10Z",
+      "topics": []
+    },
     {
       "name": "DSA-Problems",
       "htmlUrl": "https://github.com/KethineniVenkataAvinash/DSA-Problems",
