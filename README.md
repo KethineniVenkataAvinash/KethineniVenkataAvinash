@@ -3,10 +3,14 @@
 </a>
 
 <p align="center">
-  <a href="https://kethinenivenkataavinash.github.io/KethineniVenkataAvinash/"><img src="https://img.shields.io/badge/Portfolio-Live_Site-c9a24a?style=for-the-badge&labelColor=0d0d0b&logoColor=fff7e6&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmN2U2IiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8+PHBhdGggZD0iTTIgMTJoMjAiLz48ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMiIgcng9IjQuNSIgcnk9IjEwIi8+PC9zdmc+" alt="Live portfolio website"></a>
-  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kvavinash18@gmail.com"><img src="https://img.shields.io/badge/Email-kvavinash18%40gmail.com-8a641d?style=for-the-badge&labelColor=0d0d0b&logoColor=fff7e6&logo=gmail" alt="Email kvavinash18@gmail.com"></a>
+  <a href="https://kethinenivenkataavinash.github.io/KethineniVenkataAvinash/"><img src="https://img.shields.io/badge/Portfolio-kethinenivenkataavinash.github.io-8a641d?style=for-the-badge&labelColor=0d0d0b&logoColor=fff7e6&logo=githubpages" alt="Live portfolio website"></a>
   <a href="https://www.linkedin.com/in/kethinenivenkataavinash/"><img src="https://img.shields.io/badge/LinkedIn-kethinenivenkataavinash-8a641d?style=for-the-badge&labelColor=0d0d0b&logoColor=fff7e6&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZjdlNiIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU2di01LjU3YzAtMS4zMy0uMDItMy4wNC0xLjg1LTMuMDQtMS44NiAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjhaTTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEzIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTNaTTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDVaTTIyLjIyIDBIMS43N0MuNzkgMCAwIC43NyAwIDEuNzN2MjAuNTRDMCAyMy4yMy43OSAyNCAxLjc3IDI0aDIwLjQ1Yy45OCAwIDEuNzgtLjc3IDEuNzgtMS43M1YxLjczQzI0IC43NyAyMy4yIDAgMjIuMjIgMFoiLz48L3N2Zz4=" alt="LinkedIn profile"></a>
+</p>
+<p align="center">
   <a href="https://leetcode.com/u/kethinenivenkataavinash/"><img src="https://img.shields.io/badge/LeetCode-kethinenivenkataavinash-8a641d?style=for-the-badge&labelColor=0d0d0b&logoColor=fff7e6&logo=leetcode" alt="LeetCode profile"></a>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kvavinash18@gmail.com"><img src="https://img.shields.io/badge/Email-kvavinash18%40gmail.com-8a641d?style=for-the-badge&labelColor=0d0d0b&logoColor=fff7e6&logo=gmail" alt="Email kvavinash18@gmail.com"></a>
+</p>
+<p align="center">
   <a href="https://www.kaggle.com/venkataavinash4"><img src="https://img.shields.io/badge/Kaggle-venkataavinash4-8a641d?style=for-the-badge&labelColor=0d0d0b&logoColor=fff7e6&logo=kaggle" alt="Kaggle profile"></a>
   <a href="https://www.hackerrank.com/profile/venkata4avinash4"><img src="https://img.shields.io/badge/HackerRank-venkata4avinash4-8a641d?style=for-the-badge&labelColor=0d0d0b&logoColor=fff7e6&logo=hackerrank" alt="HackerRank profile"></a>
 </p>
