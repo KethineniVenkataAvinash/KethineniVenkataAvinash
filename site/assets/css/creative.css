@@ -1,0 +1,809 @@
+/* ==========================================================================
+   Creative Layer — Architectural Obsidian & Gold Signatures
+   Preserves exact typography (Fraunces / Geist / JetBrains Mono).
+   ========================================================================== */
+
+@layer utilities {
+  /* --- Ambient architectural background depth --------------------------- */
+  body {
+    background-image:
+      radial-gradient(1100px 600px at 85% -8%, rgba(138, 100, 29, 0.12), transparent 65%),
+      radial-gradient(900px 550px at 8% 42%, rgba(183, 131, 34, 0.06), transparent 70%),
+      radial-gradient(900px 600px at 50% 108%, rgba(138, 100, 29, 0.1), transparent 68%);
+    background-attachment: fixed;
+  }
+  @media (max-width: 1024px), (hover: none) {
+    body { background-attachment: scroll; }
+  }
+
+  /* Hide clunky native root scrollbar; replaced by bespoke Cinema Chapter Rail */
+  html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+  /* Keep inner scrollers subtly styled in obsidian & gold */
+  .heatmap__scroller::-webkit-scrollbar { width: 8px; height: 8px; }
+  .heatmap__scroller::-webkit-scrollbar-track { background: #070706; }
+  .heatmap__scroller::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #4a340f, #8a641d, #4a340f);
+    border: 2px solid #070706;
+    border-radius: 999px;
+  }
+  .heatmap__scroller::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg, #8a641d, #c9a24a, #8a641d); }
+
+  /* Bespoke Obsidian & Gold Cinema Chapter Scroll Rail */
+  .scroll-rail {
+    position: fixed;
+    top: 50%;
+    right: clamp(0.55rem, 1.15vw, 1.1rem);
+    transform: translateY(-50%);
+    z-index: 105;
+    width: 28px;
+    height: min(56vh, 420px);
+    display: flex;
+    justify-content: center;
+    touch-action: none;
+    user-select: none;
+  }
+  .scroll-rail__track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .scroll-rail__track::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, transparent, rgba(201, 162, 74, 0.28) 12%, rgba(201, 162, 74, 0.28) 88%, transparent);
+  }
+  /* Liquid gold scroll-fill beam */
+  .scroll-rail__fill {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    transform: translateX(-50%) scaleY(var(--sr-p, 0));
+    transform-origin: top center;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #4a340f 0%, #8a641d 28%, #c9a24a 68%, #f2d17c 94%, #fff7e6 100%);
+    box-shadow: 0 0 10px rgba(242, 209, 124, 0.48);
+    pointer-events: none;
+  }
+
+  /* Travelling diamond playhead */
+  .scroll-rail__thumb {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--sr-p, 0) * 100%);
+    width: 10px;
+    height: 10px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .scroll-rail__thumb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: rotate(45deg) scale(1);
+    border-radius: 2px;
+    background: var(--ivory);
+    border: 1.5px solid var(--gold-200);
+    box-shadow: 0 0 0 3px rgba(242, 209, 124, 0.16), 0 0 16px rgba(242, 209, 124, 0.85);
+    transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+  }
+  .scroll-rail.is-dragging .scroll-rail__thumb::before,
+  .scroll-rail:hover .scroll-rail__thumb::before {
+    transform: rotate(45deg) scale(1.22);
+    box-shadow: 0 0 0 5px rgba(242, 209, 124, 0.22), 0 0 22px rgba(255, 247, 230, 0.9);
+  }
+
+  /* Clickable diamond chapter stops */
+  .scroll-rail__stops {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .scroll-rail__stop {
+    position: absolute;
+    left: 50%;
+    top: var(--stop-y, 0%);
+    width: 18px;
+    height: 18px;
+    transform: translate(-50%, -50%);
+    padding: 0;
+    border: 0;
+    background: none;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+  }
+  .scroll-rail__stop i {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    transform: rotate(45deg);
+    background: rgba(201, 162, 74, 0.35);
+    border: 1px solid rgba(242, 209, 124, 0.45);
+    transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+  }
+  .scroll-rail__stop.is-past i {
+    background: rgba(201, 162, 74, 0.85);
+    border-color: var(--gold-200);
+  }
+  .scroll-rail__stop.is-active i {
+    background: var(--gold-200);
+    border-color: var(--ivory);
+    transform: rotate(45deg) scale(1.25);
+    box-shadow: 0 0 10px rgba(242, 209, 124, 0.72);
+  }
+
+  /* Compact minimal gold bar on tablets & phones */
+  @media (max-width: 960px) {
+    .scroll-rail {
+      right: 4px;
+      width: 4px;
+      height: 44vh;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+    .scroll-rail__stops { display: none; }
+    .scroll-rail__thumb { width: 6px; height: 6px; }
+  }
+  @media print { .scroll-rail { display: none !important; } }
+
+  /* --- Ornamental section dividers with glowing diamond compass --------- */
+  main > section + section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    width: min(88%, 1160px);
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(201, 162, 74, 0.18) 18%,
+      rgba(242, 209, 124, 0.5) 50%,
+      rgba(201, 162, 74, 0.18) 82%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+  main > section + section::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    translate: -50% 0;
+    rotate: 45deg;
+    background: #070706;
+    border: 1px solid #f2d17c;
+    box-shadow: 0 0 12px rgba(242, 209, 124, 0.65);
+    pointer-events: none;
+  }
+
+  /* --- Brushed liquid-gold shimmer on italic display accents ------------ */
+  .section-title em,
+  .hero__title .italic,
+  .contact__title em,
+  .labs__head h3 em {
+    background: linear-gradient(
+      110deg,
+      #d9b96e 0%,
+      #fff7e6 28%,
+      #f2d17c 46%,
+      #b78322 68%,
+      #fff7e6 84%,
+      #d9b96e 100%
+    );
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: gold-foil 9s ease-in-out infinite;
+  }
+  .contact__title .line-mask {
+    padding-bottom: 0.24em;
+    margin-bottom: -0.2em;
+  }
+  .section-title em,
+  .contact__title em {
+    padding-right: 0.08em;
+    padding-bottom: 0.06em;
+  }
+  .hero__period {
+    background: none !important;
+    color: #f2d17c !important;
+    -webkit-text-fill-color: #f2d17c !important;
+    text-shadow: 0 0 22px rgba(242, 209, 124, 0.55);
+  }
+  @keyframes gold-foil {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* --- Refined section index pill --------------------------------------- */
+  .section-index b {
+    display: inline-grid;
+    place-items: center;
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 162, 74, 0.34);
+    background: linear-gradient(135deg, rgba(138, 100, 29, 0.25), rgba(13, 13, 11, 0.8));
+    color: #f2d17c;
+    box-shadow: 0 0 18px -6px rgba(242, 209, 124, 0.45);
+  }
+
+  /* --- Hero status pill with luminous shimmer rim ----------------------- */
+  .hero__status {
+    background:
+      linear-gradient(rgba(13, 13, 11, 0.9), rgba(13, 13, 11, 0.9)) padding-box,
+      conic-gradient(from var(--angle), rgba(201, 162, 74, 0.16), rgba(242, 209, 124, 0.65), rgba(201, 162, 74, 0.16) 45%, rgba(201, 162, 74, 0.16)) border-box;
+    border: 1px solid transparent;
+    box-shadow: 0 12px 32px -18px rgba(201, 162, 74, 0.6);
+    animation: spin-angle 10s linear infinite;
+  }
+
+  /* --- Astrolabe ring + sweeping sheen over portrait arch --------------- */
+  .portrait__astrolabe {
+    position: absolute;
+    inset: -14% -16% -8% -16%;
+    width: 132%;
+    height: 122%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.72;
+  }
+  .portrait__astrolabe .astro-spin {
+    transform-origin: 200px 200px;
+    animation: rotate 95s linear infinite;
+  }
+  .portrait__astrolabe .astro-spin-rev {
+    transform-origin: 200px 200px;
+    animation: rotate 65s linear infinite reverse;
+  }
+  .portrait__frame { z-index: 1; }
+  .portrait__photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+      115deg,
+      transparent 34%,
+      rgba(255, 247, 230, 0.22) 48%,
+      rgba(242, 209, 124, 0.12) 53%,
+      transparent 66%
+    );
+    transform: translateX(-140%);
+    animation: photo-sheen 8s var(--ease-in-out) 2.5s infinite;
+    pointer-events: none;
+  }
+  @keyframes photo-sheen {
+    0%, 60% { transform: translateX(-140%); }
+    100% { transform: translateX(140%); }
+  }
+  .portrait__chip {
+    z-index: 3;
+    border-color: rgba(242, 209, 124, 0.28);
+    background: linear-gradient(155deg, rgba(21, 19, 14, 0.88), rgba(7, 7, 6, 0.78));
+    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 247, 230, 0.05) inset;
+  }
+  .portrait__chip .mono { color: #d9b96e; }
+
+  /* --- Luxury brass-tinted ticker ribbon -------------------------------- */
+  .ticker {
+    background: linear-gradient(90deg, transparent, rgba(21, 19, 14, 0.75) 18%, rgba(21, 19, 14, 0.75) 82%, transparent);
+    border-block-color: rgba(201, 162, 74, 0.22);
+    box-shadow: 0 24px 50px -38px rgba(201, 162, 74, 0.55) inset;
+  }
+  .ticker li::after {
+    content: "◆";
+    color: #f2d17c;
+    text-shadow: 0 0 8px rgba(242, 209, 124, 0.65);
+    font-size: 0.55em;
+  }
+  .ticker b {
+    color: #f2d17c;
+    text-shadow: 0 0 18px rgba(242, 209, 124, 0.25);
+  }
+
+  /* --- Interactive terminal: CRT scanlines + pulsing block caret -------- */
+  .term {
+    position: relative;
+    border-color: rgba(201, 162, 74, 0.34);
+    box-shadow: 0 36px 90px -36px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(242, 209, 124, 0.07) inset;
+  }
+  .term::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 247, 230, 0.018) 0px,
+      rgba(255, 247, 230, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    pointer-events: none;
+  }
+  .term__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 162, 74, 0.28);
+    background: rgba(138, 100, 29, 0.16);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: #f2d17c;
+  }
+  .term__live::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f2d17c;
+    animation: pulse-dot 2.2s var(--ease-out) infinite;
+  }
+  .term__form { position: relative; }
+  .term__input { caret-color: #f2d17c; }
+  .term__chip {
+    background: linear-gradient(180deg, rgba(32, 27, 16, 0.8), rgba(13, 13, 11, 0.9));
+    border-color: rgba(201, 162, 74, 0.25);
+  }
+  .term__chip:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px -8px rgba(242, 209, 124, 0.55);
+  }
+
+  /* --- Principles architectural corner marks ---------------------------- */
+  .facts {
+    border-color: rgba(201, 162, 74, 0.26);
+    box-shadow: 0 24px 60px -36px rgba(138, 100, 29, 0.45);
+  }
+  .facts > div {
+    position: relative;
+    overflow: hidden;
+    transition: background-color var(--dur-2);
+  }
+  .facts > div::before,
+  .lab::before,
+  .honor::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      260px circle at var(--cx, 50%) var(--cy, -30%),
+      rgba(242, 209, 124, 0.13),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity var(--dur-2) var(--ease-out);
+    pointer-events: none;
+  }
+  .facts > div:hover::before,
+  .lab:hover::before,
+  .honor:hover::after { opacity: 1; }
+  .facts > div:hover { background: rgba(21, 19, 14, 0.85); }
+
+  /* --- Project visual distinct moods within obsidian & gold ------------- */
+  .case__visual {
+    box-shadow: 0 36px 80px -34px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(201, 162, 74, 0.14) inset;
+  }
+  .case--policy .vis-policy {
+    background:
+      radial-gradient(65% 80% at 28% 18%, rgba(201, 162, 74, 0.34), transparent 68%),
+      radial-gradient(50% 60% at 88% 85%, rgba(138, 100, 29, 0.22), transparent 70%),
+      linear-gradient(135deg, #1a150c, #070706);
+  }
+  .case--pay .vis-pay {
+    background:
+      radial-gradient(70% 70% at 72% 35%, rgba(183, 131, 34, 0.32), transparent 70%),
+      radial-gradient(45% 45% at 15% 85%, rgba(74, 52, 15, 0.45), transparent 70%),
+      linear-gradient(160deg, #12100a, #060605);
+  }
+  .case--star .vis-star {
+    background:
+      radial-gradient(65% 55% at 86% 4%, rgba(242, 209, 124, 0.26), transparent 66%),
+      radial-gradient(55% 50% at 10% 95%, rgba(138, 100, 29, 0.26), transparent 70%),
+      linear-gradient(180deg, #15120b, #070706);
+  }
+  .case--saas .vis-saas {
+    background:
+      radial-gradient(60% 60% at 50% 58%, rgba(183, 131, 34, 0.3), transparent 68%),
+      radial-gradient(40% 40% at 80% 15%, rgba(255, 247, 230, 0.08), transparent 65%),
+      linear-gradient(200deg, #14110b, #060605);
+  }
+  .case__visual .vis-policy,
+  .case__visual .vis-star,
+  .case__visual .vis-saas {
+    background-blend-mode: normal;
+  }
+
+  /* Delicate corner registration marks on every flagship visual */
+  .case__visual .vis-policy::before,
+  .case__visual .vis-star::before,
+  .case__visual .vis-saas::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: calc(var(--radius-l) - 10px);
+    background:
+      linear-gradient(#f2d17c, #f2d17c) left top / 16px 1px no-repeat,
+      linear-gradient(#f2d17c, #f2d17c) left top / 1px 16px no-repeat,
+      linear-gradient(#f2d17c, #f2d17c) right top / 16px 1px no-repeat,
+      linear-gradient(#f2d17c, #f2d17c) right top / 1px 16px no-repeat,
+      linear-gradient(#f2d17c, #f2d17c) left bottom / 16px 1px no-repeat,
+      linear-gradient(#f2d17c, #f2d17c) left bottom / 1px 16px no-repeat,
+      linear-gradient(#f2d17c, #f2d17c) right bottom / 16px 1px no-repeat,
+      linear-gradient(#f2d17c, #f2d17c) right bottom / 1px 16px no-repeat;
+    opacity: 0.35;
+    transition: opacity var(--dur-3), inset var(--dur-3) var(--ease-out);
+    pointer-events: none;
+  }
+  .case:hover .case__visual .vis-policy::before,
+  .case:hover .case__visual .vis-star::before,
+  .case:hover .case__visual .vis-saas::before {
+    opacity: 0.8;
+    inset: 10px;
+  }
+
+  /* --- Interactive Labs cards: metallic top bar + corner glint ---------- */
+  .lab {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(138, 100, 29, 0.14), transparent 55%),
+      linear-gradient(165deg, #100f0b, #070706);
+    border-color: rgba(201, 162, 74, 0.2);
+  }
+  .lab::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c9a24a, #f2d17c, transparent);
+    opacity: 0.45;
+    transition: opacity var(--dur-2);
+  }
+  .lab:hover::after { opacity: 1; }
+  .lab:hover {
+    border-color: rgba(242, 209, 124, 0.45);
+    box-shadow: 0 24px 50px -24px rgba(138, 100, 29, 0.45);
+  }
+
+  /* --- Skills Bento dot-matrix backdrop + elevated hover ---------------- */
+  .panel {
+    background:
+      radial-gradient(rgba(201, 162, 74, 0.1) 1px, transparent 1px) 0 0 / 18px 18px,
+      linear-gradient(180deg, rgba(21, 19, 14, 0.82), rgba(9, 8, 6, 0.9));
+    border-color: rgba(201, 162, 74, 0.2);
+  }
+  .panel:hover {
+    border-color: rgba(242, 209, 124, 0.42);
+    box-shadow: 0 24px 60px -34px rgba(138, 100, 29, 0.5);
+  }
+  button.skill[aria-pressed="true"] {
+    text-shadow: 0 0 18px rgba(242, 209, 124, 0.45);
+  }
+
+  /* --- Recognition Wall: shimmering sweep on hero award card ------------ */
+  .honor--hero {
+    background:
+      radial-gradient(75% 95% at 88% 0%, rgba(201, 162, 74, 0.42), transparent 60%),
+      radial-gradient(50% 60% at 0% 100%, rgba(138, 100, 29, 0.22), transparent 70%),
+      linear-gradient(160deg, #16130b, #070706);
+  }
+  .honor--hero::before {
+    background: linear-gradient(90deg, transparent, #fff7e6, #f2d17c, transparent);
+    height: 1.5px;
+    opacity: 0.9;
+  }
+  .honor__sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      rgba(255, 247, 230, 0.08) 49%,
+      rgba(242, 209, 124, 0.06) 53%,
+      transparent 67%
+    );
+    transform: translateX(-120%);
+    animation: photo-sheen 9s var(--ease-in-out) 1.8s infinite;
+    pointer-events: none;
+  }
+  .scores li {
+    background: linear-gradient(180deg, #12100b, #0a0907);
+    transition: background-color var(--dur-2);
+  }
+  .scores li:hover { background: #1c170d; }
+  .scores b { color: #f2d17c; }
+
+  /* --- Timeline diamond beacon nodes ------------------------------------ */
+  .entry::before {
+    border-radius: 2px;
+    transform: rotate(45deg);
+    background: #070706;
+    border: 1.5px solid #f2d17c;
+    box-shadow: 0 0 0 4px #070706, 0 0 12px rgba(242, 209, 124, 0.35);
+    transition: transform var(--dur-2) var(--ease-spring), background-color var(--dur-2), box-shadow var(--dur-2);
+  }
+  .entry:hover::before {
+    background: #f2d17c;
+    transform: rotate(45deg) scale(1.22);
+    box-shadow: 0 0 0 4px #070706, 0 0 18px rgba(242, 209, 124, 0.75);
+  }
+  .entry__badge {
+    border-color: rgba(242, 209, 124, 0.4);
+    background: linear-gradient(135deg, rgba(138, 100, 29, 0.22), rgba(13, 13, 11, 0.9));
+    color: #f2d17c;
+  }
+
+  /* --- Contact monumental astrolabe + hover-lit link cards -------------- */
+  .contact__dial {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: min(86vw, 760px);
+    height: min(86vw, 760px);
+    translate: -50% -50%;
+    pointer-events: none;
+    opacity: 0.36;
+  }
+  .contact__dial g {
+    transform-origin: 300px 300px;
+    animation: rotate 130s linear infinite;
+  }
+  .contact__links a {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(21, 19, 14, 0.75), rgba(7, 7, 6, 0.9));
+    border-color: rgba(201, 162, 74, 0.2);
+  }
+  .contact__links a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(240px circle at var(--cx, 50%) var(--cy, 50%), rgba(242, 209, 124, 0.14), transparent 65%);
+    opacity: 0;
+    transition: opacity var(--dur-2);
+    pointer-events: none;
+  }
+  .contact__links a:hover::before { opacity: 1; }
+  .contact__links a:hover {
+    border-color: rgba(242, 209, 124, 0.5);
+    box-shadow: 0 22px 44px -24px rgba(183, 131, 34, 0.55);
+  }
+
+  /* --- Footer luminous hairline ----------------------------------------- */
+  .footer {
+    position: relative;
+    border-top: 0;
+    background: linear-gradient(180deg, transparent, rgba(21, 19, 14, 0.55));
+  }
+  .footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 162, 74, 0.45), #f2d17c, rgba(201, 162, 74, 0.45), transparent);
+  }
+  .signature text {
+    filter: drop-shadow(0 0 10px rgba(242, 209, 124, 0.28));
+  }
+
+    @media (prefers-reduced-motion: reduce) {
+    .section-title em,
+    .hero__title .italic,
+    .contact__title em,
+    .labs__head h3 em,
+    .hero__status,
+    .portrait__astrolabe .astro-spin,
+    .portrait__astrolabe .astro-spin-rev,
+    .portrait__photo::before,
+    .honor__sheen,
+    .contact__dial g,
+    .ambient-pools i {
+      animation: none !important;
+    }
+  }
+
+  /* ========================================================================
+     Ambient Drifting Gold Light Pools + Unified Crystal Glass System
+     ======================================================================== */
+  .ambient-pools {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  main, .footer { position: relative; z-index: 1; }
+  .ambient-pools i {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .ambient-pools i:nth-child(1) {
+    top: -12vmax;
+    right: -10vmax;
+    width: 62vmax;
+    height: 62vmax;
+    background: radial-gradient(circle, rgba(201, 162, 74, 0.14) 0%, rgba(138, 100, 29, 0.06) 38%, transparent 70%);
+    animation: pool-drift-a 32s ease-in-out infinite alternate;
+  }
+  .ambient-pools i:nth-child(2) {
+    top: 32vh;
+    left: -16vmax;
+    width: 56vmax;
+    height: 56vmax;
+    background: radial-gradient(circle, rgba(183, 131, 34, 0.12) 0%, rgba(74, 52, 15, 0.06) 42%, transparent 70%);
+    animation: pool-drift-b 38s ease-in-out infinite alternate;
+  }
+  .ambient-pools i:nth-child(3) {
+    bottom: -18vmax;
+    left: 28vw;
+    width: 58vmax;
+    height: 58vmax;
+    background: radial-gradient(circle, rgba(242, 209, 124, 0.095) 0%, rgba(138, 100, 29, 0.045) 40%, transparent 72%);
+    animation: pool-drift-c 44s ease-in-out infinite alternate;
+  }
+  @keyframes pool-drift-a {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-12vw, 18vh, 0) scale(1.12); }
+  }
+  @keyframes pool-drift-b {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(16vw, -12vh, 0) scale(1.14); }
+  }
+  @keyframes pool-drift-c {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-10vw, -18vh, 0) scale(1.08); }
+  }
+
+  /* Subtle scroll-linked parallax on hero orbits & portrait */
+  .hero__orbits {
+    translate: 0 var(--hero-py, 0px);
+    will-change: translate;
+  }
+  .portrait {
+    translate: 0 var(--port-py, 0px);
+    will-change: translate;
+  }
+
+  /* --- Unified Optical Crystal Glass Across Surfaces -------------------- */
+  /* Matches floating capsule nav: frosted obsidian, diagonal sheen,
+     bright ivory top hairline lip, warm gold bottom refraction bounce. */
+  .portrait__chip {
+    border-color: rgba(242, 209, 124, 0.34);
+    background: linear-gradient(155deg, rgba(255, 247, 230, 0.11) 0%, rgba(21, 19, 14, 0.44) 48%, rgba(7, 7, 6, 0.56) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 230, 0.28),
+      inset 0 -1px 0 rgba(201, 162, 74, 0.14),
+      0 18px 40px -18px rgba(0, 0, 0, 0.85),
+      0 0 24px -12px rgba(242, 209, 124, 0.28);
+  }
+  .case__visual {
+    border-color: rgba(242, 209, 124, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 230, 0.2),
+      inset 0 -1px 0 rgba(201, 162, 74, 0.12),
+      0 34px 76px -30px rgba(0, 0, 0, 0.9),
+      0 0 34px -18px rgba(201, 162, 74, 0.24);
+  }
+  .panel {
+    background:
+      radial-gradient(rgba(201, 162, 74, 0.1) 1px, transparent 1px) 0 0 / 18px 18px,
+      linear-gradient(155deg, rgba(255, 247, 230, 0.075) 0%, rgba(21, 19, 14, 0.42) 48%, rgba(7, 7, 6, 0.58) 100%);
+    border-color: rgba(242, 209, 124, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 230, 0.2),
+      inset 0 -1px 0 rgba(201, 162, 74, 0.1),
+      0 22px 54px -30px rgba(0, 0, 0, 0.82);
+  }
+  .panel:hover {
+    border-color: rgba(242, 209, 124, 0.48);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 230, 0.3),
+      inset 0 -1px 0 rgba(201, 162, 74, 0.18),
+      0 28px 66px -28px rgba(138, 100, 29, 0.48);
+  }
+  .lab,
+  .gcard,
+  .film-card,
+  .heatmap,
+  .facts,
+  .term {
+    background: linear-gradient(155deg, rgba(255, 247, 230, 0.07) 0%, rgba(15, 13, 10, 0.44) 48%, rgba(7, 7, 6, 0.6) 100%);
+    border-color: rgba(242, 209, 124, 0.2);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 230, 0.18),
+      inset 0 -1px 0 rgba(201, 162, 74, 0.1),
+      0 22px 54px -30px rgba(0, 0, 0, 0.8);
+  }
+  .lab:hover,
+  .gcard:hover,
+  .film-card:hover {
+    border-color: rgba(242, 209, 124, 0.48);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 230, 0.28),
+      inset 0 -1px 0 rgba(201, 162, 74, 0.16),
+      0 28px 64px -28px rgba(138, 100, 29, 0.46);
+  }
+  .honor {
+    background: linear-gradient(155deg, rgba(255, 247, 230, 0.075) 0%, rgba(15, 13, 10, 0.46) 46%, rgba(7, 7, 6, 0.62) 100%);
+    border-color: rgba(242, 209, 124, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 230, 0.2),
+      inset 0 -1px 0 rgba(201, 162, 74, 0.11),
+      0 24px 58px -30px rgba(0, 0, 0, 0.84);
+  }
+  .honor--hero {
+    background:
+      radial-gradient(75% 95% at 88% 0%, rgba(201, 162, 74, 0.36), transparent 60%),
+      radial-gradient(50% 60% at 0% 100%, rgba(138, 100, 29, 0.18), transparent 70%),
+      linear-gradient(155deg, rgba(255, 247, 230, 0.09) 0%, rgba(22, 19, 11, 0.56) 52%, rgba(7, 7, 6, 0.68) 100%);
+    border-color: rgba(242, 209, 124, 0.36);
+  }
+  .contact__links a {
+    background: linear-gradient(155deg, rgba(255, 247, 230, 0.07) 0%, rgba(21, 19, 14, 0.42) 50%, rgba(7, 7, 6, 0.58) 100%);
+    border-color: rgba(242, 209, 124, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 230, 0.18),
+      inset 0 -1px 0 rgba(201, 162, 74, 0.1),
+      0 18px 44px -26px rgba(0, 0, 0, 0.8);
+  }
+  .contact__links a:hover {
+    border-color: rgba(242, 209, 124, 0.56);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 230, 0.3),
+      inset 0 -1px 0 rgba(201, 162, 74, 0.18),
+      0 22px 48px -22px rgba(183, 131, 34, 0.54);
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .portrait__chip {
+      -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.05);
+      backdrop-filter: blur(24px) saturate(185%) brightness(1.05);
+    }
+    .panel,
+    .lab,
+    .honor,
+    .gcard,
+    .film-card,
+    .heatmap,
+    .facts,
+    .term,
+    .contact__links a {
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      backdrop-filter: blur(20px) saturate(175%);
+    }
+  }
+  @media (max-width: 768px) {
+    .ambient-pools i { opacity: 0.72; }
+  }
+  @media print {
+    .ambient-pools { display: none !important; }
+  }
+}

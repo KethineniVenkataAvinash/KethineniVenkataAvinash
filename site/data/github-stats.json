@@ -1,0 +1,249 @@
+{
+  "source": "github.com/KethineniVenkataAvinash",
+  "method": "public GitHub repositories page",
+  "login": "KethineniVenkataAvinash",
+  "fetchedAt": "2026-12-31T10:42:12.075Z",
+  "publicRepos": 15,
+  "nonForkRepos": 15,
+  "liveDemos": 8,
+  "apiLiveDemos": 8,
+  "totalStars": 0,
+  "totalForks": 1,
+  "followers": 0,
+  "following": 0,
+  "topLanguages": [
+    {
+      "name": "JavaScript",
+      "count": 4
+    },
+    {
+      "name": "TypeScript",
+      "count": 4
+    },
+    {
+      "name": "Python",
+      "count": 2
+    },
+    {
+      "name": "C",
+      "count": 1
+    },
+    {
+      "name": "Java",
+      "count": 1
+    }
+  ],
+  "topRepos": [
+    {
+      "name": "JeevRakshaVeterinaryIntelligence",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/JeevRakshaVeterinaryIntelligence",
+      "homepage": "https://jeevraksha-veterinary-intelligence.vercel.app",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-11-08T06:17:15Z",
+      "topics": []
+    },
+    {
+      "name": "Godavari-One",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/Godavari-One",
+      "homepage": "https://godavari-one-six.vercel.app",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-11-07T16:02:04Z",
+      "topics": []
+    },
+    {
+      "name": "Smart-Hospital-Management-System",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/Smart-Hospital-Management-System",
+      "homepage": "https://smart-hospital-management-system-two.vercel.app",
+      "language": "Python",
+      "stars": 0,
+      "forks": 1,
+      "fork": false,
+      "pushedAt": "2026-03-31T15:41:53Z",
+      "topics": []
+    },
+    {
+      "name": "3D-Waterside-Construction-Island",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/3D-Waterside-Construction-Island",
+      "homepage": "https://3d-waterside-construction-island.netlify.app/",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-12-19T09:43:50Z",
+      "topics": []
+    }
+  ],
+  "repos": [
+    {
+      "name": "DSA-Problems",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/DSA-Problems",
+      "homepage": "",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-12-27T12:59:20Z",
+      "topics": []
+    },
+    {
+      "name": "Programming-Practice",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/Programming-Practice",
+      "homepage": "",
+      "language": "C",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-12-22T06:22:34Z",
+      "topics": []
+    },
+    {
+      "name": "3D-Waterside-Construction-Island",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/3D-Waterside-Construction-Island",
+      "homepage": "https://3d-waterside-construction-island.netlify.app/",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-12-19T09:43:50Z",
+      "topics": []
+    },
+    {
+      "name": "JeevRakshaVeterinaryIntelligence",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/JeevRakshaVeterinaryIntelligence",
+      "homepage": "https://jeevraksha-veterinary-intelligence.vercel.app",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-11-08T06:17:15Z",
+      "topics": []
+    },
+    {
+      "name": "Godavari-One",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/Godavari-One",
+      "homepage": "https://godavari-one-six.vercel.app",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-11-07T16:02:04Z",
+      "topics": []
+    },
+    {
+      "name": "Godavari-One-Pilgrim-App",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/Godavari-One-Pilgrim-App",
+      "homepage": "https://godavari-one-pilgrim-app.onrender.com/",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-11-07T10:42:19Z",
+      "topics": []
+    },
+    {
+      "name": "Intelligent-College-Admission-System",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/Intelligent-College-Admission-System",
+      "homepage": "",
+      "language": "Java",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-09-18T17:37:24Z",
+      "topics": []
+    },
+    {
+      "name": "MiniMax-Algorithm-QuestWithAvinash",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/MiniMax-Algorithm-QuestWithAvinash",
+      "homepage": "https://mini-max-algorithm-quest-with-avina.vercel.app",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-06-19T16:07:18Z",
+      "topics": []
+    },
+    {
+      "name": "BFS-vs-DFS-QuestWithAvinash",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/BFS-vs-DFS-QuestWithAvinash",
+      "homepage": "https://bfs-vs-dfs-quest-with-avinash.vercel.app",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-06-19T09:05:56Z",
+      "topics": []
+    },
+    {
+      "name": "Breadth-First-Search",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/Breadth-First-Search",
+      "homepage": "https://breadth-first-search-tpgb.vercel.app",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-06-17T15:42:13Z",
+      "topics": []
+    },
+    {
+      "name": "digital-literacy-project",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/digital-literacy-project",
+      "homepage": "",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-03-31T15:57:18Z",
+      "topics": []
+    },
+    {
+      "name": "Smart-Hospital-Management-System",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/Smart-Hospital-Management-System",
+      "homepage": "https://smart-hospital-management-system-two.vercel.app",
+      "language": "Python",
+      "stars": 0,
+      "forks": 1,
+      "fork": false,
+      "pushedAt": "2026-03-31T15:41:53Z",
+      "topics": []
+    },
+    {
+      "name": "Kethineni-Venkata-Avinash",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/Kethineni-Venkata-Avinash",
+      "homepage": "",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-03-30T08:12:54Z",
+      "topics": []
+    },
+    {
+      "name": "JeevRaksha-Veterinary-Intelligence",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/JeevRaksha-Veterinary-Intelligence",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2026-02-28T18:39:54Z",
+      "topics": []
+    },
+    {
+      "name": "Student-Admission-System",
+      "htmlUrl": "https://github.com/KethineniVenkataAvinash/Student-Admission-System",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "pushedAt": "2025-11-24T19:49:23Z",
+      "topics": []
+    }
+  ]
+}

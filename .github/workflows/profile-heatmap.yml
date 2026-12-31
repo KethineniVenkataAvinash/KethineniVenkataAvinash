@@ -1,0 +1,69 @@
+name: Refresh profile heatmap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch-contributions.mjs"
+      - "scripts/build-heatmap-svg.mjs"
+      - "scripts/fetch-github-stats.mjs"
+      - "scripts/sync-github-refs.mjs"
+      - ".github/workflows/profile-heatmap.yml"
+  schedule:
+    # Daily at 8:00 PM IST (14:30 UTC)
+    - cron: "30 14 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-heatmap
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Uses optional GH_TOKEN secret (e.g. for private contributions) or
+      # GITHUB_TOKEN via GraphQL, falling back to the public calendar.
+      - name: Fetch contributions
+        env:
+          GH_USERNAME: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+        run: node scripts/fetch-contributions.mjs
+
+      - name: Render heatmap SVG
+        run: node scripts/build-heatmap-svg.mjs
+
+      # Fetches live repository count, deployments, stars, forks, followers,
+      # languages, and recent repos (REST API with public HTML fallback).
+      - name: Fetch GitHub repositories & stats
+        env:
+          GH_USERNAME: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+        run: node scripts/fetch-github-stats.mjs
+
+      - name: Sync GitHub stats across SVG, README, portfolio & resume
+        run: node scripts/sync-github-refs.mjs
+
+      - name: Commit if changed
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git add site/data/contributions.json site/data/github-stats.json assets/contribution-snake.svg assets/achievement-motif-v2.svg README.md site/index.html site/resume.html
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh GitHub contributions, repos & stats"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"

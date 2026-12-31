@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume — Kethineni Venkata Avinash</title>
+  <meta name="description" content="Resume of Kethineni Venkata Avinash — B.Tech CSE (AI &amp; ML) at VIT Bhopal University. AI/ML projects, Quantumard 2026 Top 15 Finalist, NPTEL Elite Silver (86%) Cloud Computing, leadership and experience.">
+  <meta name="theme-color" content="#070706">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <style>
+    @layer sections {
+      body { padding-block: var(--space-xl) var(--space-3xl); }
+      body::after { display: none; }
+      .bar {
+        display: flex; flex-wrap: wrap; gap: var(--space-s); justify-content: space-between; align-items: center;
+        margin-bottom: var(--space-xl);
+      }
+      .bar__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+      body.is-ats .sheet { background: #fff; color: #111; border: 1px solid #ddd; box-shadow: none; padding: 2rem 2.2rem; }
+      body.is-ats .sheet::before { display: none; }
+      body.is-ats .r-head h1 em { background: none; color: #111; -webkit-text-fill-color: #111; }
+      body.is-ats .r-sec { grid-template-columns: 1fr; gap: 0.35rem; border-color: #ddd; padding-block: 0.65rem; }
+      body.is-ats .r-sec > h2 { color: #111; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+      body.is-ats .r-head { border-color: #111; }
+      body.is-ats .r-item .sub, body.is-ats .r-links a, body.is-ats .r-item .meta, body.is-ats .r-summary, body.is-ats .r-skills, body.is-ats .r-item ul, body.is-ats .r-list, body.is-ats .r-skills b { color: #222; }
+      body.is-ats .r-item li::marker, body.is-ats .r-list li::marker { color: #444; }
+      .sheet {
+        position: relative;
+        padding: clamp(1.25rem, 4vw, 3.2rem);
+        border: 1px solid rgba(201, 162, 74, 0.28);
+        border-radius: var(--radius-l);
+        background:
+          radial-gradient(90% 55% at 100% 0%, rgba(138, 100, 29, 0.16), transparent 60%),
+          linear-gradient(180deg, var(--ink-900), var(--ink-950));
+        box-shadow: var(--shadow-2);
+        overflow: hidden;
+      }
+      .sheet::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #c9a24a, #f2d17c, #c9a24a, transparent);
+      }
+      .r-head h1 em {
+        background: linear-gradient(110deg, #d9b96e, #fff7e6 42%, #f2d17c 68%, #b78322);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .r-head { display: grid; gap: 0.55rem; padding-bottom: var(--space-l); border-bottom: 1px solid var(--line-strong); }
+      .r-head h1 { font-family: var(--font-display); font-size: var(--step-4); font-weight: 300; letter-spacing: -0.035em; }
+      .r-head h1 em { color: var(--gold-200); }
+      .r-head .role { color: var(--text-muted); font-size: var(--step--1); }
+      .r-summary { color: var(--text-muted); font-size: var(--step--1); max-width: 78ch; margin-top: 0.25rem; }
+      .r-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; list-style: none; padding: 0; font-size: var(--step--2); font-family: var(--font-mono); margin-top: 0.3rem; }
+      .r-links a { color: var(--gold-200); overflow-wrap: anywhere; }
+      .r-sec { display: grid; grid-template-columns: 10.5rem 1fr; gap: var(--space-l); padding-block: var(--space-m); border-bottom: 1px solid var(--line); }
+      .r-sec > div { min-width: 0; }
+      .r-sec:last-child { border-bottom: 0; }
+      .r-sec > h2 { font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); padding-top: 0.25rem; }
+      .r-item + .r-item { margin-top: var(--space-m); }
+      .r-item__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; }
+      .r-item h3 { font-size: var(--step-0); font-weight: 600; line-height: 1.35; }
+      .r-item .meta { font-family: var(--font-mono); font-size: var(--step--2); color: var(--text-muted); white-space: nowrap; }
+      .r-item .sub { color: var(--gold-200); font-size: var(--step--1); }
+      .r-item ul, .r-list { padding-left: 1.1rem; margin-top: 0.35rem; display: grid; gap: 0.28rem; color: var(--text-muted); font-size: var(--step--1); }
+      .r-item li::marker, .r-list li::marker { color: var(--gold-mid); }
+      .r-skills { display: grid; gap: 0.32rem; font-size: var(--step--1); color: var(--text-muted); }
+      .r-skills b { color: var(--ivory); font-weight: 500; }
+      .r-note { margin-top: var(--space-l); font-size: var(--step--2); color: var(--faint); font-family: var(--font-mono); }
+      @media (max-width: 680px) {
+        .r-sec { grid-template-columns: 1fr; gap: 0.5rem; }
+        .r-item .meta { white-space: normal; }
+      }
+      @media screen and (min-width: 2200px) {
+        main.container { max-width: 1200px !important; }
+      }
+
+      @media print {
+        @page { margin: 12mm 13mm; size: A4; }
+        :root { --text-muted: #2d2d2d; --gold-200: #7a5410; --accent: #7a5410; --gold-mid: #7a5410; --ivory: #111; --line: #ddd; --line-strong: #aaa; --faint: #666; }
+        body { background: #fff; color: #111; padding: 0; font-size: 9.6pt; line-height: 1.42; }
+        .bar, .r-note { display: none; }
+        .sheet { border: 0; padding: 0; box-shadow: none; background: none; }
+        .sheet::before { display: none; }
+        .r-head h1 em { background: none; color: #7a5410; -webkit-text-fill-color: #7a5410; }
+        .r-sec { break-inside: avoid; padding-block: 0.5rem; grid-template-columns: 8.5rem 1fr; gap: 0.9rem; }
+        .r-head { padding-bottom: 0.55rem; }
+        .r-head h1 { font-size: 22pt; }
+        .r-item + .r-item { margin-top: 0.45rem; }
+        a { color: inherit !important; text-decoration: none; }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" style="max-width: 920px">
+    <div class="bar">
+      <a class="btn btn--ghost btn--small" href="./">← Back to portfolio</a>
+      <div class="bar__actions">
+        <button class="btn btn--ghost btn--small" type="button" id="ats-toggle" aria-pressed="false">ATS Compact View</button>
+        <button class="btn btn--primary btn--small" type="button" onclick="window.print()">Save as PDF / Print</button>
+      </div>
+    </div>
+
+    <article class="sheet">
+      <header class="r-head">
+        <h1>Kethineni Venkata <em>Avinash</em></h1>
+        <p class="role">B.Tech CSE (AI &amp; ML) Undergraduate · VIT Bhopal University · AI Builder &amp; ML Engineer</p>
+        <p class="r-summary">Computer Science (AI &amp; ML) undergraduate exploring intelligent systems across multimodal AI, computer vision, civic tech, and hardware security — shipping live web, Android, and 3D WebGL products from year one.</p>
+        <ul class="r-links">
+          <li><a class="link-u" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kvavinash18@gmail.com" target="_blank" rel="noopener">kvavinash18@gmail.com</a></li>
+          <li><a class="link-u" href="https://github.com/KethineniVenkataAvinash">github.com/KethineniVenkataAvinash</a></li>
+          <li><a class="link-u" href="https://www.linkedin.com/in/kethinenivenkataavinash/">linkedin.com/in/kethinenivenkataavinash</a></li>
+          <li><a class="link-u" href="https://leetcode.com/u/kethinenivenkataavinash/">leetcode.com/u/kethinenivenkataavinash</a></li>
+          <li><a class="link-u" href="https://www.kaggle.com/venkataavinash4">kaggle.com/venkataavinash4</a></li>
+          <li><a class="link-u" href="https://www.hackerrank.com/profile/venkata4avinash4">hackerrank.com/venkata4avinash4</a></li>
+          <li><a class="link-u" href="https://www.researchgate.net/profile/Kethineni-Venkata-Avinash">researchgate.net/Kethineni-Venkata-Avinash</a></li>
+        </ul>
+      </header>
+
+      <section class="r-sec">
+        <h2>Education</h2>
+        <div>
+          <div class="r-item">
+            <div class="r-item__top"><h3>VIT Bhopal University — SCAI</h3><span class="meta">Aug 2025 – Aug 2029</span></div>
+            <p class="sub">B.Tech, Computer Science &amp; Engineering (Artificial Intelligence &amp; Machine Learning) — CGPA 9.10</p>
+          </div>
+          <div class="r-item">
+            <div class="r-item__top"><h3>Bhashyam Junior College, Andhra Pradesh</h3><span class="meta">Jun 2023 – May 2025</span></div>
+            <p class="sub">Board of Intermediate Education, Andhra Pradesh — MPC</p>
+          </div>
+          <div class="r-item">
+            <div class="r-item__top"><h3>Bhashyam High School, Andhra Pradesh</h3><span class="meta">Jun 2022 – Mar 2023</span></div>
+            <p class="sub">Board of Secondary Education, Andhra Pradesh — 10th Standard</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="r-sec">
+        <h2>Skills</h2>
+        <div class="r-skills">
+          <p><b>Languages:</b> Python (Primary), Java, C++, C, TypeScript, JavaScript</p>
+          <p><b>AI / ML / Vision:</b> PyTorch, TensorFlow, EfficientNetV2, YOLOv8n-seg, OpenCV, librosa, scikit-learn, TF.js, NLP, SWI-Prolog</p>
+          <p><b>Web, 3D &amp; Mobile:</b> Next.js 16, React 19, Three.js, GLSL, Tailwind CSS 4, Node.js, Express, Flask, Capacitor 8 (Android SDK 36), REST/SSE</p>
+          <p><b>Data &amp; Cloud:</b> Supabase (PostgreSQL + RLS), MySQL, JPA/Hibernate, Maven, JUnit 5, Cloud Computing, Vercel, Netlify, Render</p>
+          <p><b>UI/UX, Video, BI &amp; Design:</b> UI/UX Design, Figma, Canva, Graphic Design, Video Editing, Adobe Premiere Pro, CapCut, Alight Motion, KineMaster, Short Film Direction, Microsoft Power BI, Business Analysis, Business Intelligence (BI), Git/GitHub, Leaflet, Recharts, D3</p>
+          <p><b>Research &amp; Languages:</b> AI × Hardware Security, Multimodal AI for Social Good · English (Full Professional), Telugu (Native), Hindi (Elementary)</p>
+        </div>
+      </section>
+
+      <section class="r-sec">
+        <h2>Projects</h2>
+        <div>
+          <div class="r-item">
+            <div class="r-item__top"><h3><a class="link-u" href="https://jeevraksha-veterinary-intelligence.vercel.app/">JeevRaksha — Multimodal AI Veterinary Intelligence</a></h3><span class="meta">2026</span></div>
+            <p class="sub">Next.js 16, React 19, TypeScript, Supabase (RLS), Flask, PyTorch, YOLOv8n-seg, librosa</p>
+            <ul>
+              <li>Built a multimodal livestock disease detection &amp; triage platform (Quantumard National Hackathon 2026 — Top 15 Finalist) combining 4 AI pipelines: vision, segmentation, respiratory audio anomaly detection, and NLP symptom triage.</li>
+              <li>Supports 6 core livestock species, multilingual UI (English + 5 Indian languages), role-based Farmer/Vet/Admin workflows, and automated clinical PDF reports.</li>
+            </ul>
+          </div>
+          <div class="r-item">
+            <div class="r-item__top"><h3><a class="link-u" href="https://godavari-one-six.vercel.app/">Godavari One — Pilgrim Safety &amp; Command Platform</a></h3><span class="meta">2026</span></div>
+            <p class="sub">React 19, TypeScript, Node.js, Express (SSE), Leaflet GIS, TensorFlow.js, Capacitor 8</p>
+            <ul>
+              <li>Architected an 11-interface civic-tech prototype for the Godavari Pushkaralu 2027 Innovation Challenge spanning Public Portal, Pilgrim Companion, Command Centre, Emergency Responder, and Kiosk views.</li>
+              <li>Shipped companion Android APK (<code>v1.0.0</code>, Android SDK 36) with SOS alerts, offline queue support, live weather/GIS routing, and 4-hour crowd-density projections.</li>
+            </ul>
+          </div>
+          <div class="r-item">
+            <div class="r-item__top"><h3><a class="link-u" href="https://smart-hospital-management-system-two.vercel.app/">Smart Hospital Management System (AI Triage)</a></h3><span class="meta">2026</span></div>
+            <p class="sub">Python, Streamlit, SWI-Prolog, NetworkX, scikit-learn, PyDeck, OpenCV, TextBlob</p>
+            <ul>
+              <li>Integrated a 6-stage AI hospital pipeline: Prolog rule-based emergency triage, 3D PyDeck geospatial mapping, A* (Manhattan heuristic) vs BFS ambulance routing, regression recovery prognosis, OpenCV check-in, and NLP sentiment analysis.</li>
+            </ul>
+          </div>
+          <div class="r-item">
+            <div class="r-item__top"><h3><a class="link-u" href="https://3d-waterside-construction-island.netlify.app/">3D Waterside Construction Island</a></h3><span class="meta">2026</span></div>
+            <p class="sub">Three.js, GLSL, JavaScript, HTML, CSS</p>
+            <ul>
+              <li>Crafted a zero-build interactive 3D WebGL construction island diorama with procedural terrain &amp; surface textures, custom GLSL water shaders, real-time shadows, and live sun &amp; wind controls.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="r-sec">
+        <h2>Experience</h2>
+        <div>
+          <div class="r-item">
+            <div class="r-item__top"><h3>VITERA Club, VIT Bhopal University — Core Member (Design Team)</h3><span class="meta">Jan 2026 – Present</span></div>
+            <p class="sub">Bhopal, Madhya Pradesh · Part-time, On-site</p>
+            <ul>
+              <li>Selected after winning <em>Design for Good</em>; designs event posters and visual assets for campus events including <em>The House of Royals</em>, <em>Operation Black Market</em>, and <em>Operation Sindoor</em>.</li>
+            </ul>
+          </div>
+          <div class="r-item">
+            <div class="r-item__top"><h3>SBI Life Insurance Co. Ltd. — Insurance Advisor</h3><span class="meta">Dec 2025 – Present</span></div>
+            <p class="sub">Andhra Pradesh, India · Freelance, Hybrid</p>
+            <ul>
+              <li>Authorized to advise clients on financial planning and risk management, analyzing client needs, recommending products, and supporting policy servicing &amp; claims.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="r-sec">
+        <h2>Achievements</h2>
+        <ul class="r-list">
+          <li><strong>Quantumard National Hackathon 2026:</strong> Top 15 Finalist (<em>JeevRaksha AI</em>); selected participant for QNH 2027 (Team Bytewise, Healthcare Tech).</li>
+          <li><strong>Design for Good (VIT Bhopal):</strong> First Place winner in social-impact design competition.</li>
+          <li><strong>HackerRank:</strong> 5★ Python (Gold), 2★ Problem Solving, 1★ C; 3 verified skill certificates.</li>
+          <li><strong>Kaggle &amp; GitHub:</strong> 4 Kaggle badges &amp; JeevRaksha writeup; <span data-gh="repos">15</span> public repositories and <span data-gh="demos">8</span> live deployments.</li>
+        </ul>
+      </section>
+
+      <section class="r-sec">
+        <h2>Certifications</h2>
+        <ul class="r-list">
+          <li><strong>NPTEL (IIT Kharagpur):</strong> Cloud Computing — <em>Elite Silver Medal</em>, <strong>86%</strong> (Assignments: 25/25 · Proctored Exam: 60.75/75 · 46,098 candidates · 4 credits · Jul–Oct 2026 · Roll No: <code>NPTEL26CS150MANUAL0015951</code>)</li>
+          <li><strong>HackerRank (Verified):</strong> Problem Solving (Intermediate), Problem Solving (Basic), Python (Basic)</li>
+        </ul>
+      </section>
+    </article>
+    <p class="r-note">Use “Save as PDF / Print” for a crisp A4 white-background resume PDF, or toggle “ATS Compact View” for single-column placement parsing.</p>
+  </main>
+  <script>
+    const btn = document.getElementById("ats-toggle");
+    btn?.addEventListener("click", () => {
+      const on = document.body.classList.toggle("is-ats");
+      btn.setAttribute("aria-pressed", String(on));
+      btn.textContent = on ? "Styled Obsidian View" : "ATS Compact View";
+    });
+  </script>
+</body>
+</html>

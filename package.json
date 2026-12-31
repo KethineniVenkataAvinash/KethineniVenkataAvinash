@@ -1,0 +1,17 @@
+{
+  "name": "kethineni-venkata-avinash-profile",
+  "version": "1.0.0",
+  "description": "GitHub profile README assets and daily contribution heatmap generator for Kethineni Venkata Avinash",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "contributions": "node scripts/fetch-contributions.mjs",
+    "heatmap": "node scripts/build-heatmap-svg.mjs",
+    "github-stats": "node scripts/fetch-github-stats.mjs",
+    "sync-github": "node scripts/sync-github-refs.mjs",
+    "refresh": "node scripts/fetch-contributions.mjs && node scripts/build-heatmap-svg.mjs && node scripts/fetch-github-stats.mjs && node scripts/sync-github-refs.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}

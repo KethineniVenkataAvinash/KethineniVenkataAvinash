@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="p2-t">
+  <title id="p2-t">Godavari One: Unified pilgrim safety, crowd intelligence &amp; command platform.</title>
+  <defs>
+    <linearGradient id="p2-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0d0b"/><stop offset="1" stop-color="#070706"/>
+    </linearGradient>
+    <radialGradient id="p2-glow" cx="82%" cy="30%" r="55%">
+      <stop offset="0" stop-color="#8a641d" stop-opacity=".65"/><stop offset="1" stop-color="#b78322" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="p2-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#c9a24a" stroke-opacity=".07"/>
+    </pattern>
+    <filter id="p2-glowf" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="p2-clip"><rect width="1200" height="370" rx="18"/></clipPath>
+    <linearGradient id="p2-trace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7e6"/><stop offset=".45" stop-color="#f2d17c"/><stop offset="1" stop-color="#c9a24a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .p2-serif { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+    .p2-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .p2-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .p2-in { animation: p2-in 1.2s cubic-bezier(.16,1,.3,1) both; }
+    .p2-d1 { animation-delay: .15s; } .p2-d2 { animation-delay: .4s; }
+    .p2-chip { animation: p2-chip .7s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes p2-chip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .p2-draw { stroke-dasharray: 600; stroke-dashoffset: 600; animation: p2-draw 2s cubic-bezier(.65,0,.35,1) .5s forwards; }
+    @keyframes p2-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes p2-draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .p2-in, .p2-chip { animation: none; } .p2-draw { animation: none; stroke-dashoffset: 0; } }
+    .p2-trace { stroke-dasharray: 564 3136; stroke-dashoffset: 3700; animation: p2-trace 7s linear infinite; }
+    @keyframes p2-trace { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .p2-trace { display: none; } }
+  </style>
+  <g clip-path="url(#p2-clip)">
+    <rect width="1200" height="370" fill="url(#p2-bg)"/>
+    <rect x="720" width="480" height="370" fill="url(#p2-grid)"/>
+    <rect width="1200" height="370" fill="url(#p2-glow)"/>
+    <g class="p2-in p2-d1">
+      <text class="p2-mono" x="56" y="62" font-size="12" letter-spacing="2.6" fill="#c9a24a">02 · CIVIC TECH · GIS · ANDROID · 2026</text>
+      <text class="p2-serif" x="54" y="126" font-size="52" font-weight="300" letter-spacing="-1.5" fill="#fff7e6">Godavari One</text>
+      <text class="p2-sans" x="56" y="166" font-size="17" fill="#c9bea6">Unified pilgrim safety, crowd intelligence &amp; command platform.</text>
+      <text class="p2-mono" x="56" y="200" font-size="12.5" fill="#f2d17c"><tspan fill="#c9a24a">BUILT ›</tspan> web portal + Command Centre + Capacitor 8 Android app (v1.0.0)</text>
+      <line class="p2-draw" x1="56" y1="226" x2="680" y2="226" stroke="#c9a24a" stroke-opacity=".3"/>
+    <g transform="translate(56 266)"><text class="p2-serif" font-size="34" font-weight="300" fill="#fff7e6">11</text><text class="p2-sans" y="24" font-size="12.5" fill="#c9bea6">role-based interfaces</text></g>
+    <g transform="translate(261 266)"><text class="p2-serif" font-size="34" font-weight="300" fill="#fff7e6">4 hr</text><text class="p2-sans" y="24" font-size="12.5" fill="#c9bea6">density forecast window</text></g>
+    <g transform="translate(466 266)"><text class="p2-serif" font-size="34" font-weight="300" fill="#fff7e6">v1.0</text><text class="p2-sans" y="24" font-size="12.5" fill="#c9bea6">Android APK released</text></g>
+      <g class="p2-chip" style="animation-delay:1.00s"><rect x="56" y="314" width="85" height="26" rx="13" fill="#15130e" stroke="#c9a24a" stroke-opacity=".35"/><text class="p2-mono" x="98.5" y="331" text-anchor="middle" font-size="11.5" fill="#f2d17c">React 19</text></g><g class="p2-chip" style="animation-delay:1.12s"><rect x="149" y="314" width="100" height="26" rx="13" fill="#15130e" stroke="#c9a24a" stroke-opacity=".35"/><text class="p2-mono" x="199" y="331" text-anchor="middle" font-size="11.5" fill="#f2d17c">TypeScript</text></g><g class="p2-chip" style="animation-delay:1.24s"><rect x="257" y="314" width="77" height="26" rx="13" fill="#15130e" stroke="#c9a24a" stroke-opacity=".35"/><text class="p2-mono" x="295.5" y="331" text-anchor="middle" font-size="11.5" fill="#f2d17c">Express</text></g><g class="p2-chip" style="animation-delay:1.36s"><rect x="342" y="314" width="77" height="26" rx="13" fill="#15130e" stroke="#c9a24a" stroke-opacity=".35"/><text class="p2-mono" x="380.5" y="331" text-anchor="middle" font-size="11.5" fill="#f2d17c">Leaflet</text></g><g class="p2-chip" style="animation-delay:1.48s"><rect x="427" y="314" width="62" height="26" rx="13" fill="#15130e" stroke="#c9a24a" stroke-opacity=".35"/><text class="p2-mono" x="458" y="331" text-anchor="middle" font-size="11.5" fill="#f2d17c">TF.js</text></g><g class="p2-chip" style="animation-delay:1.60s"><rect x="497" y="314" width="92" height="26" rx="13" fill="#15130e" stroke="#c9a24a" stroke-opacity=".35"/><text class="p2-mono" x="543" y="331" text-anchor="middle" font-size="11.5" fill="#f2d17c">Capacitor</text></g>
+    </g>
+    <g class="p2-in p2-d2"><g transform="translate(0 35)">
+      <g transform="translate(760 40)" class="p2-mono" font-size="12.5" text-anchor="middle">
+        <text x="12" y="20" text-anchor="start" font-size="10.5" letter-spacing="2.4" fill="#c9bea6">PILGRIM · GIS · COMMAND CENTRE</text>
+        <path d="M12 120 H70" stroke="#c9a24a" stroke-opacity=".5"/>
+        <path class="p2-draw" d="M194 120 C 242 120, 250 64, 298 64" fill="none" stroke="#f2d17c" stroke-width="1.5"/>
+        <path d="M194 120 C 242 120, 250 176, 298 176" fill="none" stroke="#c9a24a" stroke-opacity=".45" stroke-dasharray="4 6"/>
+        <rect x="70" y="98" width="124" height="44" rx="22" fill="#15130e" stroke="#c9a24a" stroke-opacity=".5"/>
+        <text x="132" y="125" fill="#fff7e6">SOS signal</text>
+        <rect x="298" y="42" width="120" height="44" rx="22" fill="#4a340f" stroke="#f2d17c"/>
+        <text x="358" y="69" fill="#fff7e6">command</text>
+        <rect x="298" y="154" width="120" height="44" rx="22" fill="#0d0d0b" stroke="#c9a24a" stroke-opacity=".4"/>
+        <text x="358" y="181" fill="#c9bea6">offline q</text>
+        <circle r="4.5" fill="#fff7e6" filter="url(#p2-glowf)">
+          <animateMotion dur="3.6s" repeatCount="indefinite" path="M12 120 H132 C 222 120, 250 64, 358 64" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .55 1"/>
+        </circle>
+        <text x="12" y="236" text-anchor="start" font-size="10.5" letter-spacing="1.4" fill="#c9bea6">SSE live stream · Capacitor 8 · Android SDK 36</text>
+      </g>
+    </g></g>
+    <rect x=".5" y=".5" width="1199" height="369" rx="17.5" fill="none" stroke="#c9a24a" stroke-opacity=".2"/>
+    <rect class="p2-trace" style="animation-delay:-1.7s" x=".5" y=".5" width="1199" height="369" rx="17.5" fill="none" stroke="url(#p2-trace)" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

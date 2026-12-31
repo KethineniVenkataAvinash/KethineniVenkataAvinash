@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="ce-t ce-d">
+  <title id="ce-t">Credentials &amp; Verified Skills</title>
+  <desc id="ce-d">HackerRank verified certificates: Problem Solving (Basic), Python (Basic), Problem Solving (Intermediate). HackerRank badges: 5 stars Python, 2 stars Problem Solving, 1 star C. Kaggle badges: 1 Year, Python Coder, Dataset Creator, Community Member. NPTEL IIT Kharagpur Cloud Computing Elite Silver Certification (86%, Jul-Oct 2026, NPTEL26CS150MANUAL0015951). Quantumard National Hackathon 2026 Top 15 Finalist. Design for Good First Place. Godavari Pushkaralu 2027 Innovation Challenge prototype. VITERA Club Design Team Core Member and SBI Life Insurance Advisor.</desc>
+  <defs>
+    <linearGradient id="ce-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d0b"/><stop offset="1" stop-color="#070706"/></linearGradient>
+    <radialGradient id="ce-glow" cx="15%" cy="100%" r="70%"><stop offset="0" stop-color="#8a641d" stop-opacity=".5"/><stop offset="1" stop-color="#b78322" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ce-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7e6"/><stop offset=".5" stop-color="#f2d17c"/><stop offset="1" stop-color="#c9a24a" stop-opacity="0"/></linearGradient>
+  </defs>
+  <style>
+    .ce-serif { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+    .ce-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .ce-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .ce-tile { animation: ce-in 1s cubic-bezier(.34,1.3,.64,1) both; }
+    .ce-edge { stroke-dasharray: 870; stroke-dashoffset: 870; animation: ce-edge 6s cubic-bezier(.65,0,.35,1) infinite; }
+    @keyframes ce-in { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+    @keyframes ce-edge { 0% { stroke-dashoffset: 870; opacity: 1; } 40% { stroke-dashoffset: 0; opacity: 1; } 60%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .ce-tile { animation: none; } .ce-edge { display: none; } }
+  </style>
+  <rect width="1200" height="420" rx="20" fill="url(#ce-bg)"/>
+  <rect width="1200" height="420" rx="20" fill="url(#ce-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="419" rx="19.5" fill="none" stroke="#c9a24a" stroke-opacity=".16"/>
+  <g class="ce-tile" style="animation-delay:0.20s"><g transform="translate(40 40)">
+    <rect width="265" height="170" rx="14" fill="#0d0d0b" stroke="#c9a24a" stroke-opacity=".24"/>
+    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:2.00s"/>
+    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2.2" fill="#c9a24a">HACKERRANK</text>
+    <circle cx="238" cy="31" r="3.5" fill="#c9a24a"/><circle cx="227" cy="31" r="3.5" fill="#c9a24a"/><circle cx="216" cy="31" r="3.5" fill="#c9a24a"/>
+    <line x1="22" y1="54" x2="243" y2="54" stroke="#c9a24a" stroke-opacity=".15"/>
+    <text class="ce-sans" x="22" y="86" font-size="14" fill="#fff7e6">Problem Solving (Basic)</text><text class="ce-sans" x="22" y="108" font-size="14" fill="#fff7e6">Python (Basic)</text><text class="ce-sans" x="22" y="130" font-size="14" fill="#f2d17c">Problem Solving (Interm.)</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.32s"><g transform="translate(325 40)">
+    <rect width="265" height="170" rx="14" fill="#0d0d0b" stroke="#c9a24a" stroke-opacity=".24"/>
+    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:2.35s"/>
+    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2.2" fill="#c9a24a">HACKERRANK BADGES</text>
+    <circle cx="238" cy="31" r="3.5" fill="#c9a24a"/><circle cx="227" cy="31" r="3.5" fill="#c9a24a"/><circle cx="216" cy="31" r="3.5" fill="#c9a24a"/>
+    <line x1="22" y1="54" x2="243" y2="54" stroke="#c9a24a" stroke-opacity=".15"/>
+    <text class="ce-sans" x="22" y="86" font-size="14" fill="#fff7e6">5★ Python — Gold</text><text class="ce-sans" x="22" y="108" font-size="14" fill="#fff7e6">2★ Problem Solving</text><text class="ce-sans" x="22" y="130" font-size="14" fill="#c9bea6">1★ C Language</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.44s"><g transform="translate(610 40)">
+    <rect width="265" height="170" rx="14" fill="#0d0d0b" stroke="#c9a24a" stroke-opacity=".24"/>
+    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:2.70s"/>
+    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2.2" fill="#c9a24a">KAGGLE</text>
+    <circle cx="238" cy="31" r="3.5" fill="#c9a24a"/><circle cx="227" cy="31" r="3.5" fill="#c9a24a"/><circle cx="216" cy="31" r="3.5" fill="#c9a24a"/><circle cx="205" cy="31" r="3.5" fill="#c9a24a"/>
+    <line x1="22" y1="54" x2="243" y2="54" stroke="#c9a24a" stroke-opacity=".15"/>
+    <text class="ce-sans" x="22" y="86" font-size="14" fill="#fff7e6">1 Year · Python Coder</text><text class="ce-sans" x="22" y="108" font-size="14" fill="#fff7e6">Dataset Creator</text><text class="ce-sans" x="22" y="130" font-size="14" fill="#c9bea6">Community Member</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.56s"><g transform="translate(895 40)">
+    <rect width="265" height="170" rx="14" fill="#0d0d0b" stroke="#c9a24a" stroke-opacity=".24"/>
+    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:3.05s"/>
+    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2.2" fill="#c9a24a">NPTEL · SWAYAM</text>
+    <circle cx="238" cy="31" r="3.5" fill="#c9a24a"/>
+    <line x1="22" y1="54" x2="243" y2="54" stroke="#c9a24a" stroke-opacity=".15"/>
+    <text class="ce-sans" x="22" y="86" font-size="14" fill="#fff7e6">Cloud Computing (86%)</text><text class="ce-sans" x="22" y="108" font-size="14" fill="#f2d17c">Elite Silver Medal</text><text class="ce-sans" x="22" y="130" font-size="14" fill="#c9bea6">IIT Kharagpur · Oct 2026</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.68s"><g transform="translate(40 230)">
+    <rect width="265" height="170" rx="14" fill="#0d0d0b" stroke="#c9a24a" stroke-opacity=".24"/>
+    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:3.40s"/>
+    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2.2" fill="#c9a24a">QUANTUMARD</text>
+    <circle cx="238" cy="31" r="3.5" fill="#c9a24a"/>
+    <line x1="22" y1="54" x2="243" y2="54" stroke="#c9a24a" stroke-opacity=".15"/>
+    <text class="ce-sans" x="22" y="86" font-size="14" fill="#fff7e6">National Hackathon 2026</text><text class="ce-sans" x="22" y="108" font-size="14" fill="#f2d17c">Top 15 Finalist</text><text class="ce-sans" x="22" y="130" font-size="14" fill="#c9bea6">JeevRaksha AI</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.80s"><g transform="translate(325 230)">
+    <rect width="265" height="170" rx="14" fill="#0d0d0b" stroke="#c9a24a" stroke-opacity=".24"/>
+    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:3.75s"/>
+    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2.2" fill="#c9a24a">DESIGN FOR GOOD</text>
+    <circle cx="238" cy="31" r="3.5" fill="#c9a24a"/>
+    <line x1="22" y1="54" x2="243" y2="54" stroke="#c9a24a" stroke-opacity=".15"/>
+    <text class="ce-sans" x="22" y="86" font-size="14" fill="#fff7e6">VIT Bhopal University</text><text class="ce-sans" x="22" y="108" font-size="14" fill="#f2d17c">First Place</text><text class="ce-sans" x="22" y="130" font-size="14" fill="#c9bea6">Social-Impact Design</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.92s"><g transform="translate(610 230)">
+    <rect width="265" height="170" rx="14" fill="#0d0d0b" stroke="#c9a24a" stroke-opacity=".24"/>
+    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:4.10s"/>
+    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2.2" fill="#c9a24a">GODAVARI 2027</text>
+    <circle cx="238" cy="31" r="3.5" fill="#c9a24a"/>
+    <line x1="22" y1="54" x2="243" y2="54" stroke="#c9a24a" stroke-opacity=".15"/>
+    <text class="ce-sans" x="22" y="86" font-size="14" fill="#fff7e6">Pushkaralu Innovation</text><text class="ce-sans" x="22" y="108" font-size="14" fill="#f2d17c">Challenge Prototype</text><text class="ce-sans" x="22" y="130" font-size="14" fill="#c9bea6">Godavari One Platform</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:1.04s"><g transform="translate(895 230)">
+    <rect width="265" height="170" rx="14" fill="#0d0d0b" stroke="#c9a24a" stroke-opacity=".24"/>
+    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:4.45s"/>
+    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2.2" fill="#c9a24a">VIT BHOPAL</text>
+    <circle cx="238" cy="31" r="3.5" fill="#c9a24a"/><circle cx="227" cy="31" r="3.5" fill="#c9a24a"/>
+    <line x1="22" y1="54" x2="243" y2="54" stroke="#c9a24a" stroke-opacity=".15"/>
+    <text class="ce-sans" x="22" y="86" font-size="14" fill="#fff7e6">VITERA Club Core</text><text class="ce-sans" x="22" y="108" font-size="14" fill="#fff7e6">SBI Life Advisor</text><text class="ce-sans" x="22" y="130" font-size="14" fill="#c9bea6">CSE (AI &amp; ML) · SCAI</text>
+  </g></g>
+</svg>

@@ -1,0 +1,72 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "scripts/fetch-contributions.mjs"
+      - "scripts/fetch-github-stats.mjs"
+      - "scripts/sync-github-refs.mjs"
+      - ".github/workflows/pages.yml"
+  workflow_run:
+    # Deploy immediately after github-actions[bot] refreshes contributions & repos
+    workflows: ["Refresh profile heatmap"]
+    types: [completed]
+  schedule:
+    # Fallback daily refresh at 8:30 PM IST (15:00 UTC)
+    - cron: "0 15 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Refreshes site/data/contributions.json from GraphQL (if GH_TOKEN/GITHUB_TOKEN
+      # works) or the public calendar. If the fetch fails, the committed snapshot is kept.
+      - name: Refresh contribution data
+        env:
+          GH_USERNAME: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+        run: node scripts/fetch-contributions.mjs
+
+      # Refreshes site/data/github-stats.json and syncs repo/demo counts in site/
+      - name: Refresh GitHub repositories & stats
+        env:
+          GH_USERNAME: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+        run: |
+          node scripts/fetch-github-stats.mjs
+          node scripts/sync-github-refs.mjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
