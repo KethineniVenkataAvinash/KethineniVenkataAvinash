@@ -14,8 +14,8 @@ on:
     workflows: ["Refresh profile heatmap"]
     types: [completed]
   schedule:
-    # Fallback daily refresh at 8:30 PM IST (15:00 UTC)
-    - cron: "0 15 * * *"
+    # Fallback daily refresh — off the busy :00 mark (14:47 UTC / 8:17 PM IST)
+    - cron: "47 14 * * *"
   workflow_dispatch: {}
 
 permissions:
