@@ -249,14 +249,54 @@
     box-shadow: 0 0 18px -6px rgba(242, 209, 124, 0.45);
   }
 
-  /* --- Hero status pill with luminous shimmer rim ----------------------- */
+  /* --- Hero status pill with luminous shimmer rim + auto-scroll marquee - */
   .hero__status {
+    width: min(100%, 27.5rem);
+    min-width: 0;
+    max-width: 100%;
+    padding-right: 0.55rem;
     background:
       linear-gradient(rgba(13, 13, 11, 0.9), rgba(13, 13, 11, 0.9)) padding-box,
       conic-gradient(from var(--angle), rgba(201, 162, 74, 0.16), rgba(242, 209, 124, 0.65), rgba(201, 162, 74, 0.16) 45%, rgba(201, 162, 74, 0.16)) border-box;
     border: 1px solid transparent;
     box-shadow: 0 12px 32px -18px rgba(201, 162, 74, 0.6);
     animation: spin-angle 10s linear infinite;
+  }
+  .hero__status .dot { flex: 0 0 auto; }
+  .hero__status-viewport {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 0.65rem, #000 calc(100% - 0.9rem), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 0.65rem, #000 calc(100% - 0.9rem), transparent 100%);
+  }
+  .hero__status-track {
+    display: inline-flex;
+    align-items: center;
+    width: max-content;
+    white-space: nowrap;
+    will-change: transform;
+    animation: status-marquee 18s linear infinite;
+  }
+  .hero__status:hover .hero__status-track,
+  .hero__status:focus-within .hero__status-track {
+    animation-play-state: paused;
+  }
+  .hero__status-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding-right: 1.4rem;
+  }
+  .hero__status-sep {
+    color: var(--gold-400);
+    font-size: 0.72em;
+    opacity: 0.85;
+  }
+  @keyframes status-marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
   }
 
   /* --- Astrolabe ring + sweeping sheen over portrait arch --------------- */
@@ -619,6 +659,7 @@
     .contact__title em,
     .labs__head h3 em,
     .hero__status,
+    .hero__status-track,
     .portrait__astrolabe .astro-spin,
     .portrait__astrolabe .astro-spin-rev,
     .portrait__photo::before,
@@ -627,6 +668,12 @@
     .ambient-pools i {
       animation: none !important;
     }
+    .hero__status { width: auto; }
+    .hero__status-viewport { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+    .hero__status-track { width: auto; white-space: normal; }
+    .hero__status-group { flex-wrap: wrap; gap: 0.35rem 0.6rem; padding-right: 0; }
+    .hero__status-group[aria-hidden="true"] { display: none; }
+    .hero__status-group > .hero__status-sep:last-child { display: none; }
   }
 
   /* ========================================================================
